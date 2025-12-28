@@ -1,0 +1,943 @@
+/* SHINJA Roadmap Page Styles */
+.roadmap-page {
+    --earth: #C19A6B;
+    --earth-vivid: #8B5E3C;
+    --obsidian: #050505;
+    --charcoal: #0f0f11;
+    --charcoal-light: #1a1a1e;
+    --moonlight: #E2E8F0;
+    --silver: #94A3B8;
+    --silver-dark: #475569;
+    background: var(--obsidian);
+    color: var(--moonlight);
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* Petals */
+.roadmap-page .petal-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.roadmap-page .petal {
+    position: absolute;
+    background: radial-gradient(circle at 30% 30%, #E6D2B5, #C19A6B);
+    width: 12px;
+    height: 12px;
+    border-radius: 100% 0 100% 0;
+    opacity: 0;
+    animation: drift 10s linear infinite;
+    filter: drop-shadow(0 0 2px rgba(139, 94, 60, 0.5));
+}
+
+@keyframes drift {
+    0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg) translateX(50px);
+        opacity: 0;
+    }
+}
+
+.petal:nth-child(1) {
+    left: 10%;
+    animation-duration: 14s;
+}
+
+.petal:nth-child(2) {
+    left: 25%;
+    animation-duration: 18s;
+    animation-delay: 2s;
+    width: 8px;
+    height: 8px;
+}
+
+.petal:nth-child(3) {
+    left: 40%;
+    animation-duration: 12s;
+    animation-delay: 1s;
+}
+
+.petal:nth-child(4) {
+    left: 60%;
+    animation-duration: 20s;
+    animation-delay: 4s;
+    width: 14px;
+    height: 14px;
+}
+
+.petal:nth-child(5) {
+    left: 75%;
+    animation-duration: 16s;
+    animation-delay: 3s;
+}
+
+.petal:nth-child(6) {
+    left: 90%;
+    animation-duration: 19s;
+    animation-delay: 1s;
+}
+
+/* Background */
+.roadmap-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.roadmap-bg .bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--obsidian);
+    opacity: 0.9;
+}
+
+.roadmap-bg .bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    filter: grayscale(1);
+    mix-blend-mode: overlay;
+}
+
+.roadmap-bg .bg-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--obsidian), transparent 30%, transparent 70%, var(--obsidian));
+}
+
+/* Nav */
+.roadmap-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.roadmap-nav .logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    cursor: pointer;
+}
+
+.roadmap-nav .logo-glow {
+    position: absolute;
+    inset: 0;
+    background: var(--earth-vivid);
+    filter: blur(20px);
+    opacity: 0.2;
+    transition: opacity 0.5s;
+}
+
+.roadmap-nav .logo-wrapper:hover .logo-glow {
+    opacity: 0.4;
+}
+
+.roadmap-nav .logo-icon {
+    font-size: 2rem;
+    color: var(--earth-vivid);
+    position: relative;
+    z-index: 10;
+}
+
+.roadmap-nav .logo-text-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.roadmap-nav .logo-text {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #fff;
+    transition: color 0.3s;
+}
+
+.roadmap-nav .logo-wrapper:hover .logo-text {
+    color: var(--earth);
+}
+
+.roadmap-nav .logo-subtitle {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--silver);
+    margin-top: -2px;
+}
+
+.roadmap-nav .nav-link {
+    color: var(--silver);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.roadmap-nav .nav-link:hover,
+.roadmap-nav .nav-link.active {
+    color: var(--earth);
+}
+
+.roadmap-nav .nav-link.active {
+    border-bottom: 1px solid var(--earth);
+    padding-bottom: 0.25rem;
+    box-shadow: 0 10px 20px -10px rgba(139, 94, 60, 0.3);
+}
+
+.btn-enter {
+    position: relative;
+    overflow: hidden;
+    padding: 0.5rem 2rem;
+    border: 1px solid rgba(139, 94, 60, 0.5);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+}
+
+.btn-enter:hover {
+    border-color: var(--earth-vivid);
+    color: var(--earth-vivid);
+}
+
+/* Hero */
+.roadmap-hero {
+    position: relative;
+    z-index: 10;
+    padding: 5rem 1rem 8rem;
+    text-align: center;
+}
+
+.roadmap-hero .hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: var(--earth-vivid);
+    opacity: 0.03;
+    filter: blur(100px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.roadmap-hero .hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.25rem;
+    border: 1px solid rgba(139, 94, 60, 0.3);
+    background: rgba(139, 94, 60, 0.05);
+    backdrop-filter: blur(4px);
+    border-radius: 9999px;
+    margin-bottom: 2rem;
+}
+
+.badge-inner {
+    background: var(--earth-vivid);
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.25rem 1rem;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    box-shadow: 0 0 15px rgba(139, 94, 60, 0.4);
+}
+
+.badge-text {
+    font-size: 0.75rem;
+    color: var(--silver);
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+    padding-right: 0.75rem;
+}
+
+.roadmap-hero .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(226, 232, 240, 0.3);
+}
+
+.roadmap-hero .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    background: linear-gradient(to right, var(--silver), var(--earth), var(--silver));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.roadmap-hero .hero-description {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 0.875rem;
+    color: var(--silver);
+    line-height: 1.8;
+    font-weight: 300;
+    letter-spacing: 0.025em;
+}
+
+/* Timeline */
+.timeline-section {
+    position: relative;
+    z-index: 10;
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 1rem 8rem;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(148, 163, 184, 0.3), transparent);
+}
+
+.timeline-content {
+    position: relative;
+}
+
+.phase-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+    padding-left: 3rem;
+}
+
+.phase-marker {
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--obsidian);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    transform: translateX(-0.5rem);
+}
+
+.phase-marker span {
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--silver);
+    border-radius: 50%;
+}
+
+.phase-marker.active {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px solid var(--earth-vivid);
+    box-shadow: 0 0 15px rgba(139, 94, 60, 0.4);
+    transform: translateX(-1rem);
+}
+
+.phase-marker.active span,
+.phase-marker.active .material-icons {
+    color: var(--earth-vivid);
+    font-size: 1.25rem;
+    animation: pulse 2s infinite;
+}
+
+.phase-content {
+    flex: 1;
+}
+
+.phase-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.phase-content h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--earth);
+    margin-bottom: 1rem;
+}
+
+.phase-item.upcoming .phase-content h4,
+.phase-item.future .phase-content h4 {
+    color: var(--moonlight);
+}
+
+.phase-status {
+    display: none;
+}
+
+.current-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: rgba(139, 94, 60, 0.1);
+    border: 1px solid rgba(139, 94, 60, 0.3);
+    border-radius: 0.25rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--earth-vivid);
+    margin-bottom: 0.5rem;
+    animation: pulse 2s infinite;
+}
+
+.phase-card {
+    background: linear-gradient(145deg, rgba(20, 20, 23, 0.9), rgba(10, 10, 11, 0.95));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-left: 2px solid var(--earth-vivid);
+    padding: 1.5rem;
+    border-radius: 0.25rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.phase-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.phase-card li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--silver);
+    font-weight: 300;
+}
+
+.phase-card li.done {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.phase-card li.done::before {
+    content: '✓';
+    color: var(--earth-vivid);
+    font-weight: 700;
+}
+
+.phase-card li:not(.done)::before {
+    content: '○';
+    color: rgba(148, 163, 184, 0.5);
+    font-size: 0.625rem;
+}
+
+.phase-card.featured {
+    border: 1px solid rgba(139, 94, 60, 0.4);
+    box-shadow: 0 0 15px rgba(139, 94, 60, 0.4);
+    padding: 0;
+    overflow: hidden;
+}
+
+.video-preview {
+    position: relative;
+    height: 12rem;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.video-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    transition: transform 0.7s, opacity 0.3s;
+}
+
+.video-preview:hover img {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+.video-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #000, transparent);
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    transition: transform 0.3s;
+    z-index: 10;
+}
+
+.video-preview:hover .play-btn {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.play-btn .material-icons {
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.video-info {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 10;
+    text-align: left;
+}
+
+.video-info span {
+    display: block;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--earth);
+    margin-bottom: 0.25rem;
+}
+
+.video-info strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: #fff;
+}
+
+.phase-card.featured>p {
+    padding: 1rem;
+    font-size: 0.75rem;
+    color: var(--silver);
+    line-height: 1.6;
+    background: var(--charcoal-light);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.game-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border-left: none;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.game-card:hover {
+    border-color: rgba(139, 94, 60, 0.5);
+}
+
+.game-icon {
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(to br, var(--charcoal-light), var(--obsidian));
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.game-icon .material-icons {
+    color: var(--earth);
+    font-size: 1.5rem;
+}
+
+.game-info h5 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.game-info .mono {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--silver);
+    margin-bottom: 0.5rem;
+}
+
+.game-info p {
+    font-size: 0.75rem;
+    color: rgba(148, 163, 184, 0.6);
+    line-height: 1.5;
+}
+
+.game-info .highlight {
+    color: var(--earth);
+    display: inline-block;
+    margin-top: 0.25rem;
+}
+
+.dao-card {
+    position: relative;
+    overflow: hidden;
+    border-left: none;
+    background: linear-gradient(to br, var(--charcoal), var(--obsidian));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dao-icon {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 2rem;
+    color: var(--silver);
+    opacity: 0.2;
+}
+
+.dao-card h5 {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.dao-card p {
+    font-size: 0.75rem;
+    color: var(--silver);
+    line-height: 1.6;
+}
+
+/* CTA */
+.cta-section {
+    position: relative;
+    z-index: 10;
+    padding: 6rem 1rem;
+    background: var(--charcoal);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.cta-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/shattered-island.png');
+    opacity: 0.05;
+}
+
+.cta-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--earth-vivid), transparent);
+    opacity: 0.5;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 10;
+    max-width: 896px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cta-icon {
+    display: inline-flex;
+    padding: 0.75rem;
+    background: var(--obsidian);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+}
+
+.cta-icon .material-icons {
+    font-size: 1.875rem;
+    color: var(--earth);
+}
+
+.cta-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.cta-content h2 .highlight {
+    color: var(--earth);
+}
+
+.cta-content>p {
+    font-size: 0.875rem;
+    color: var(--silver);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 640px;
+    margin: 0 auto 3rem;
+}
+
+.cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-buy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--earth-vivid);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    box-shadow: 0 0 15px rgba(139, 94, 60, 0.4);
+    transition: all 0.3s;
+}
+
+.btn-buy:hover {
+    background: #6d4c41;
+    transform: scale(1.05);
+}
+
+.btn-buy .material-icons {
+    font-size: 0.875rem;
+}
+
+.btn-discord {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: var(--silver);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    transition: all 0.3s;
+}
+
+.btn-discord:hover {
+    border-color: var(--earth);
+    color: #fff;
+}
+
+.btn-discord .material-icons {
+    font-size: 0.875rem;
+}
+
+/* Footer */
+.roadmap-footer {
+    position: relative;
+    z-index: 10;
+    background: var(--obsidian);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 3rem 1rem;
+}
+
+.roadmap-footer .footer-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-brand {
+    text-align: center;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-logo .material-icons {
+    color: var(--earth-vivid);
+    font-size: 1.25rem;
+}
+
+.footer-logo span {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.15em;
+}
+
+.footer-brand p {
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(148, 163, 184, 0.4);
+}
+
+.footer-social {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-social a {
+    color: rgba(148, 163, 184, 0.5);
+    transition: color 0.3s;
+}
+
+.footer-social a:hover {
+    color: var(--earth);
+}
+
+.social-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+    .cta-buttons {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 768px) {
+    .timeline-line {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .phase-item {
+        padding-left: 0;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 3rem;
+        align-items: flex-start;
+    }
+
+    .phase-marker {
+        position: static;
+        transform: none;
+    }
+
+    .phase-marker.active {
+        transform: none;
+    }
+
+    .phase-content.left {
+        text-align: right;
+        order: 1;
+    }
+
+    .phase-content.right {
+        order: 3;
+    }
+
+    .phase-marker {
+        order: 2;
+    }
+
+    .phase-status {
+        display: block;
+    }
+
+    .phase-status.left {
+        order: 1;
+        text-align: right;
+    }
+
+    .phase-status.right {
+        order: 3;
+    }
+
+    .phase-status p {
+        font-size: 0.75rem;
+        color: var(--silver-dark);
+        font-family: var(--font-display);
+        letter-spacing: 0.15em;
+        opacity: 0.5;
+    }
+
+    .phase-card {
+        border-left: none;
+    }
+
+    .phase-content.left .phase-card {
+        border-right: 2px solid var(--earth-vivid);
+        border-left: none;
+    }
+
+    .phase-content.right .phase-card {
+        border-left: 2px solid var(--earth-vivid);
+    }
+
+    .phase-item.upcoming .phase-content .phase-card,
+    .phase-item.future .phase-content .phase-card {
+        border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .roadmap-footer .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .footer-brand {
+        text-align: left;
+    }
+}
+
+@media (min-width: 1024px) {
+    .roadmap-hero {
+        padding: 8rem 1rem 10rem;
+    }
+}

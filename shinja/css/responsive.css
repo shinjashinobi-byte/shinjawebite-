@@ -1,0 +1,396 @@
+/* ========================================
+   SHINJA - Responsive Styles
+   ======================================== */
+
+/* ========================================
+   Small Mobile (320px - 479px)
+   ======================================== */
+@media (max-width: 479px) {
+    .hero-content {
+        padding-top: calc(var(--nav-height) + 1rem);
+    }
+
+    .title-main {
+        font-size: 2.5rem;
+    }
+
+    .title-sub {
+        font-size: 0.875rem;
+        letter-spacing: 0.15em;
+    }
+
+    .hero-description {
+        font-size: 0.875rem;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+
+    .character-wrapper {
+        max-width: 280px;
+    }
+
+    .legend-title {
+        font-size: 1.5rem;
+    }
+
+    .legend-description {
+        font-size: 1rem;
+    }
+}
+
+/* ========================================
+   Mobile (480px - 639px)
+   ======================================== */
+@media (min-width: 480px) {
+    .hero-cta {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 1rem 2rem;
+    }
+}
+
+/* ========================================
+   Tablet (640px - 767px)
+   ======================================== */
+@media (min-width: 640px) {
+    .nav-content {
+        padding: 0 1.5rem;
+    }
+
+    .hero-content {
+        padding: calc(var(--nav-height) + 3rem) 1.5rem 3rem;
+    }
+
+    .hero-description {
+        font-size: 1.125rem;
+    }
+
+    .audit-badge {
+        display: flex;
+    }
+
+    .features-content,
+    .legend-content,
+    .footer-content {
+        padding: 0 1.5rem;
+    }
+
+    .legend-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========================================
+   Tablet Landscape (768px - 1023px)
+   ======================================== */
+@media (min-width: 768px) {
+    .nav-menu {
+        display: flex;
+    }
+
+    .nav-actions {
+        display: flex;
+    }
+
+    .mobile-menu-btn {
+        display: none;
+    }
+
+    .hero-content {
+        padding: calc(var(--nav-height) + 4rem) 2rem 4rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+
+    .hero-text {
+        text-align: left;
+        order: 1;
+    }
+
+    .hero-image {
+        order: 2;
+    }
+
+    .hero-description {
+        margin: 0 0 2rem;
+    }
+
+    .hero-cta {
+        justify-content: flex-start;
+    }
+
+    .scroll-indicator {
+        display: block;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .feature-item {
+        border-right: 1px solid var(--border);
+    }
+
+    .feature-item:last-child {
+        border-right: none;
+    }
+
+    .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* ========================================
+   Small Desktop (1024px - 1279px)
+   ======================================== */
+@media (min-width: 1024px) {
+    :root {
+        --nav-height: 80px;
+    }
+
+    .nav-content,
+    .hero-content,
+    .features-content,
+    .legend-content,
+    .footer-content {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .hero-grid {
+        gap: 5rem;
+    }
+
+    .character-wrapper {
+        max-width: 450px;
+    }
+
+    .image-glow {
+        width: 400px;
+        height: 400px;
+    }
+
+    .legend {
+        padding: 8rem 0;
+    }
+}
+
+/* ========================================
+   Desktop (1280px+)
+   ======================================== */
+@media (min-width: 1280px) {
+    .nav-menu {
+        gap: 3rem;
+    }
+
+    .hero-content {
+        padding-top: calc(var(--nav-height) + 5rem);
+    }
+
+    .hero-grid {
+        gap: 6rem;
+    }
+
+    .title-main {
+        font-size: 7rem;
+    }
+
+    .title-sub {
+        font-size: 2.5rem;
+    }
+
+    .hero-description {
+        font-size: 1.25rem;
+        max-width: none;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .character-wrapper {
+        max-width: 500px;
+    }
+
+    .image-glow {
+        width: 500px;
+        height: 500px;
+    }
+
+    .features-grid {
+        gap: 0;
+    }
+
+    .feature-item {
+        padding: 2rem;
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+    }
+
+    .legend-content {
+        max-width: 1400px;
+    }
+
+    .legend-text {
+        max-width: 800px;
+    }
+}
+
+/* ========================================
+   Large Desktop (1536px+)
+   ======================================== */
+@media (min-width: 1536px) {
+
+    .nav-content,
+    .hero-content,
+    .features-content,
+    .legend-content,
+    .footer-content {
+        max-width: 1400px;
+    }
+
+    .title-main {
+        font-size: 8rem;
+    }
+}
+
+/* ========================================
+   Height-based Queries
+   ======================================== */
+@media (max-height: 700px) {
+    .hero-content {
+        padding-top: calc(var(--nav-height) + 1rem);
+    }
+
+    .hero-stats {
+        padding-top: 1rem;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+}
+
+/* ========================================
+   Landscape Orientation (Mobile)
+   ======================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: 5rem 0 3rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .hero-text {
+        order: 1;
+    }
+
+    .hero-image {
+        order: 2;
+    }
+
+    .character-wrapper {
+        max-width: 200px;
+    }
+
+    .hero-stats {
+        display: none;
+    }
+}
+
+/* ========================================
+   High DPI / Retina Displays
+   ======================================== */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+    .character-image {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+@media print {
+
+    .nav,
+    .sakura-container,
+    .scroll-indicator,
+    .btn-primary,
+    .btn-secondary {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+
+    .hero-bg {
+        display: none;
+    }
+}
+
+/* ========================================
+   Touch Device Optimizations
+   ======================================== */
+@media (hover: none) and (pointer: coarse) {
+    .nav-link:hover::after {
+        display: none;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+        transform: none;
+    }
+
+    .feature-item:hover {
+        background-color: transparent;
+    }
+
+    .legend-card:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   Dark Mode Specific Responsive
+   ======================================== */
+@media (min-width: 768px) {
+    .dark .nav {
+        background-color: rgba(10, 10, 12, 0.85);
+    }
+}
+
+/* ========================================
+   Container Queries (Future-proof)
+   ======================================== */
+@supports (container-type: inline-size) {
+
+    .hero-content,
+    .features-content,
+    .legend-content {
+        container-type: inline-size;
+    }
+}

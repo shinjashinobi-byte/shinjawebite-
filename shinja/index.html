@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SHINJA - Born of Shadow | The Complete Experience</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Sans+JP:wght@100;300;400;500;700;900&family=Montserrat:wght@300;400;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round|Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/unified.css">
+</head>
+
+<body class="dark">
+    <!-- Sakura/Petal Container -->
+    <div class="sakura-container" id="sakura-container"></div>
+
+    <!-- Fixed Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-content">
+            <div class="nav-inner">
+                <a href="#hero" class="logo-wrapper">
+                    <span class="material-icons-round logo-icon">token</span>
+                    <span class="logo-text">SHINJA</span>
+                </a>
+                <div class="nav-menu">
+                    <a class="nav-link" href="#hero">Home</a>
+                    <a class="nav-link" href="#tokenomics">Tokenomics</a>
+                    <a class="nav-link" href="#nft">NFTs</a>
+                    <a class="nav-link" href="#roadmap">Roadmap</a>
+                    <a class="btn-cta" href="#">Buy $SHINJA</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobile-menu-btn"><span
+                        class="material-icons-round">menu</span></button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a class="mobile-nav-link" href="#hero">Home</a>
+            <a class="mobile-nav-link" href="#tokenomics">Tokenomics</a>
+            <a class="mobile-nav-link" href="#nft">NFTs</a>
+            <a class="mobile-nav-link" href="#roadmap">Roadmap</a>
+            <a class="btn-cta" href="#">Buy $SHINJA</a>
+        </div>
+    </nav>
+
+    <!-- ==================== SECTION 1: HERO/LANDING ==================== -->
+    <section id="hero" class="section hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text fade-in-up">
+                <div class="hero-badge"><span class="badge-dot"></span>Born of Shadow</div>
+                <h1 class="hero-title">THE SILENT <br><span class="title-gradient">WARRIOR</span></h1>
+                <p class="hero-subtitle">A meme coin forged in the ancient art of stealth. Where honor meets the
+                    blockchain, the SHINJA rises from the shadows.</p>
+                <div class="hero-cta">
+                    <a href="https://pump.fun" target="_blank" class="btn-pumpfun">
+                        <span class="pumpfun-icon">🎃</span>
+                        <span>Buy on Pump.fun</span>
+                        <span class="material-icons-round">arrow_forward</span>
+                    </a>
+                    <button class="btn-secondary"><span class="material-icons-round">play_circle</span>Watch
+                        Lore</button>
+                </div>
+                <div class="contract-address" onclick="copyContract()" id="contract-box">
+                    <span class="ca-label">Contract Address</span>
+                    <div class="ca-row">
+                        <span class="ca-address" id="ca-text">YOUR_CONTRACT_ADDRESS_HERE</span>
+                        <span class="material-icons-round ca-icon" id="ca-icon">content_copy</span>
+                    </div>
+                    <span class="ca-copied" id="ca-copied">Copied!</span>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-value">1B</span><span class="stat-label">Total Supply</span>
+                    </div>
+                    <div class="stat"><span class="stat-value">0%</span><span class="stat-label">Tax</span></div>
+                    <div class="stat"><span class="stat-value">SOL</span><span class="stat-label">Network</span></div>
+                </div>
+            </div>
+            <div class="hero-carousel fade-in-up" data-delay="200">
+                <div class="carousel-wrapper">
+                    <div class="carousel-glow"></div>
+                    <div class="video-cards-stack" id="video-carousel">
+                        <div class="video-card active" data-index="0">
+                            <video autoplay muted loop playsinline>
+                                <source src="assets/vidcard1.mp4" type="video/mp4">
+                            </video>
+                            <div class="card-overlay"></div>
+                        </div>
+                        <div class="video-card" data-index="1">
+                            <video autoplay muted loop playsinline>
+                                <source src="assets/vidcard2.mp4" type="video/mp4">
+                            </video>
+                            <div class="card-overlay"></div>
+                        </div>
+                        <div class="video-card" data-index="2">
+                            <video autoplay muted loop playsinline>
+                                <source src="assets/vidcard3.mp4" type="video/mp4">
+                            </video>
+                            <div class="card-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="nav-dot active" data-index="0"></button>
+                        <button class="nav-dot" data-index="1"></button>
+                        <button class="nav-dot" data-index="2"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"><span class="material-icons-round">expand_more</span></div>
+    </section>
+
+    <!-- ==================== SECTION 2: TOKENOMICS ==================== -->
+    <section id="tokenomics" class="section tokenomics-section">
+        <div class="section-bg sienna"></div>
+        <div class="section-content">
+            <div class="section-header fade-in-up">
+                <span class="section-label">Fair Launch</span>
+                <h2 class="section-title">THE SILENT CODE</h2>
+                <p class="section-desc">100% fair launch on Pump.fun. No presale. No team allocation. Pure community
+                    power.</p>
+            </div>
+            <!-- Fair Launch Pillars -->
+            <div class="pillars-grid">
+                <div class="pillar-card fade-in-up">
+                    <div class="pillar-icon"><span class="material-icons-round">verified</span></div>
+                    <h3>Fair Launch</h3>
+                    <p>100% of tokens launched on Pump.fun. No hidden allocations, no presale, no private rounds.</p>
+                </div>
+                <div class="pillar-card fade-in-up">
+                    <div class="pillar-icon"><span class="material-icons-round">handshake</span></div>
+                    <h3>Dev Commitment</h3>
+                    <p>Dev bought only 1 SOL at launch. Same playing field as every community member.</p>
+                </div>
+                <div class="pillar-card fade-in-up">
+                    <div class="pillar-icon"><span class="material-icons-round">lock</span></div>
+                    <h3>No Rug</h3>
+                    <p>Liquidity locked via Pump.fun bonding curve. Contract is immutable and secure.</p>
+                </div>
+                <div class="pillar-card fade-in-up">
+                    <div class="pillar-icon"><span class="material-icons-round">groups</span></div>
+                    <h3>Community First</h3>
+                    <p>Every holder is equal. No VCs, no insiders. Just the shadow clan.</p>
+                </div>
+            </div>
+            <!-- Distribution -->
+            <div class="distribution-row fade-in-up">
+                <div class="dist-chart">
+                    <div class="donut-chart full">
+                        <div class="chart-center"><span class="center-value">100%</span><span
+                                class="center-label">Pump.fun</span></div>
+                    </div>
+                </div>
+                <div class="dist-legend">
+                    <div class="legend-item"><span class="dot pumpfun"></span><span>100% on Pump.fun</span></div>
+                    <div class="legend-item highlight"><span class="dot dev-buy"></span><span>Dev: 1 SOL Initial
+                            Buy</span></div>
+                </div>
+            </div>
+            <!-- Zero Tax -->
+            <div class="tax-row fade-in-up">
+                <div class="tax-card"><span class="tax-value">0%</span><span class="tax-label">Buy Tax</span></div>
+                <div class="tax-card featured"><span class="tax-value">0%</span><span class="tax-label">Transfer</span>
+                </div>
+                <div class="tax-card"><span class="tax-value">0%</span><span class="tax-label">Sell Tax</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: NFT ==================== -->
+    <section id="nft" class="section nft-section">
+        <div class="section-bg bronze"></div>
+        <div class="section-content">
+            <div class="nft-hero-grid">
+                <div class="nft-text fade-in-up">
+                    <div class="chapter-badge"><span class="badge-dot"></span>Chapter 1: The Awakening</div>
+                    <h2 class="section-title large">SUMMON<br><span class="title-gradient-bronze">SHADOW CLAN</span>
+                    </h2>
+                    <p class="section-desc">Shinja was trained by a secret ninja clan to become the guardian of balance.
+                        Now, the seal is broken. Summon your warrior.</p>
+                    <div class="nft-cta">
+                        <button class="btn-mint"><span>MINT SHADOW SHINJA</span><span
+                                class="material-icons-round">arrow_forward</span></button>
+                        <button class="btn-trailer"><span class="material-icons-round">play_circle</span>View
+                            Trailer</button>
+                    </div>
+                    <div class="nft-stats">
+                        <div class="stat"><span class="stat-value">10k</span><span class="stat-label">Unique
+                                Warriors</span></div>
+                        <div class="stat"><span class="stat-value">7</span><span class="stat-label">Rarity Tiers</span>
+                        </div>
+                        <div class="stat"><span class="stat-value">DAO</span><span class="stat-label">Voting
+                                Rights</span></div>
+                    </div>
+                </div>
+                <div class="nft-showcase fade-in-up">
+                    <div class="nft-glow"></div>
+                    <div class="nft-card-wrapper">
+                        <div class="corner tl"></div>
+                        <div class="corner tr"></div>
+                        <div class="corner bl"></div>
+                        <div class="corner br"></div>
+                        <div class="nft-card">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD49qJlvkRvDzywRYuyJpi_GiPtIm_IaKinx016alCC-l6xaEFoDkYw9X-41xCbHymPH2QmRcn04DeOY1mrUNHV8a1SQrYa_kTjmPk9ThQwDSaKQuJaomne_sLpGqwwurDzJqN5o3H-qyZN-48QvuohXY-7BTNyWhMrtt6vwZGinUYsQ1FjYqL4L9A3uu8L7o3-AsSZmhX-9XBQFtps4RFSgMxq1e-Ec_9QYlAlV9F5XUSZt3sudWKG92zlgzTL4tmTLG0aXmE9uYE"
+                                alt="Shadow Shinja NFT" />
+                            <div class="nft-overlay"></div>
+                            <div class="nft-info"><span class="tier">Legendary</span>
+                                <h3>Shadow Master</h3><span class="serial">#084</span>
+                            </div>
+                            <div class="available-badge"><span class="status-dot"></span>Available</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Ranks -->
+            <div class="ranks-section fade-in-up">
+                <h3 class="ranks-title">THE 7 SHADOW RANKS</h3>
+                <div class="ranks-grid">
+                    <div class="rank-card" data-tier="common"><span class="rank-num">I</span><span
+                            class="rank-name">ROGUE</span><span class="rank-tier">Common</span></div>
+                    <div class="rank-card" data-tier="uncommon"><span class="rank-num">II</span><span
+                            class="rank-name">SCOUT</span><span class="rank-tier">Uncommon</span></div>
+                    <div class="rank-card" data-tier="rare"><span class="rank-num">III</span><span
+                            class="rank-name">WARRIOR</span><span class="rank-tier">Rare</span></div>
+                    <div class="rank-card" data-tier="epic"><span class="rank-num">IV</span><span
+                            class="rank-name">ASSASSIN</span><span class="rank-tier">Epic</span></div>
+                    <div class="rank-card featured" data-tier="legendary"><span class="rank-num">V</span><span
+                            class="rank-name">ELITE</span><span class="rank-tier">Legendary</span></div>
+                    <div class="rank-card" data-tier="mythic"><span class="rank-num">VI</span><span
+                            class="rank-name">SHOGUN</span><span class="rank-tier">Mythic</span></div>
+                    <div class="rank-card" data-tier="divine"><span class="rank-num">VII</span><span
+                            class="rank-name">GRANDMASTER</span><span class="rank-tier">Divine</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: ROADMAP ==================== -->
+    <section id="roadmap" class="section roadmap-section">
+        <div class="section-bg earth"></div>
+        <div class="section-content">
+            <div class="section-header fade-in-up">
+                <span class="section-label">The Journey</span>
+                <h2 class="section-title">PATH OF SILENCE</h2>
+                <p class="section-desc">The journey of the shadow warrior is etched in six phases.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                <div class="phase fade-in-up completed">
+                    <div class="phase-marker"></div>
+                    <div class="phase-content">
+                        <h4>Phase I</h4>
+                        <h5>The Awakening</h5>
+                        <ul>
+                            <li class="done">Token Genesis</li>
+                            <li class="done">Website V1</li>
+                            <li class="done">1,000 Holders</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="phase fade-in-up completed">
+                    <div class="phase-marker"></div>
+                    <div class="phase-content">
+                        <h4>Phase II</h4>
+                        <h5>Shadow Steps</h5>
+                        <ul>
+                            <li class="done">CoinGecko Listing</li>
+                            <li class="done">Influencer Campaign</li>
+                            <li class="done">Whitepaper</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="phase fade-in-up current">
+                    <div class="phase-marker active"><span class="material-icons">radio_button_checked</span></div>
+                    <div class="phase-content">
+                        <h4>Phase III</h4>
+                        <h5>Visual Arts</h5>
+                        <div class="phase-featured"><img
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARfVsQ76OyyESGQXusVoMH0qsfEh7RYWH9oyTWOUceft4GIh5wGul9avkqYHV7bJP7H7p2lg2fk2-e9yPbKwTP3zzl93IIoXNrVeQhYdmf2I_2dhACCwIVVKcdYKm_g_86CUnTy-C8n4-tRnV9p4I30gBbKUVgbEoDkbBdobi7ClTR2LKsGtXjWEAcERjTckW_ZyVxIO9dmvc0wr7FFYyS6Ox94ljcbP-VatxJhNAsjZhnnyXLahpH3hf1L9keRwJJDPX5CO7Kg_M"
+                                alt="Cinematic" />
+                            <div class="play-btn"><span class="material-icons">play_arrow</span></div><span
+                                class="featured-title">"Shadow of the Sakura"</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="phase fade-in-up">
+                    <div class="phase-marker"></div>
+                    <div class="phase-content">
+                        <h4>Phase IV</h4>
+                        <h5>Interactive</h5>
+                        <div class="game-preview"><span class="material-icons">sports_esports</span>
+                            <div><strong>Path of Silence</strong><span>Stealth-Runner Mini-Game</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="phase fade-in-up">
+                    <div class="phase-marker"></div>
+                    <div class="phase-content">
+                        <h4>Phase V</h4>
+                        <h5>Expansion</h5>
+                        <ul>
+                            <li>Pump.fun Memeverse</li>
+                            <li>Cross-Project Collabs</li>
+                            <li>Tier 1 CEX</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="phase fade-in-up">
+                    <div class="phase-marker"></div>
+                    <div class="phase-content">
+                        <h4>Phase VI</h4>
+                        <h5>Eternity</h5>
+                        <p class="dao-text"><span class="material-icons">all_inclusive</span>DAO Transition - Governance
+                            to community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="section cta-section">
+        <div class="cta-content fade-in-up">
+            <span class="material-icons cta-icon">filter_hdr</span>
+            <h2>Join the <span class="highlight">Shadow Clan</span></h2>
+            <p>The SHINJA project awaits. Prepare for cross-dimensional events, exclusive NFT drops, and the unification
+                of meme-force energy.</p>
+            <div class="cta-buttons">
+                <button class="btn-primary"><span class="material-icons">rocket_launch</span>Buy $SHINJA</button>
+                <a href="#" class="btn-secondary"><span class="material-icons">forum</span>Join Discord</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><span class="material-icons-round">token</span><span
+                    class="footer-logo">SHINJA</span>
+                <p>Guardian of the metaverse balance.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Ecosystem</h4><a href="#hero">Home</a><a href="#tokenomics">Tokenomics</a><a
+                        href="#nft">NFTs</a><a href="#roadmap">Roadmap</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Community</h4><a href="#">Discord</a><a href="#">Twitter</a><a href="#">Telegram</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 SHINJA Project. All rights reserved.</p>
+            <div class="status"><span class="status-dot"></span>System Operational</div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/unified.js"></script>
+</body>
+
+</html>

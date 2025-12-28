@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHINJA Pet</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1612 50%, #0a0a0c 100%);
+            color: #fff;
+        }
+
+        .game-container {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            position: relative;
+        }
+
+        /* Background */
+        .bg-scene {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(255, 183, 197, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 9999px;
+            font-size: 0.6rem;
+        }
+
+        .stat-icon {
+            font-size: 0.875rem;
+        }
+
+        .stat-icon.heart {
+            color: #ef4444;
+        }
+
+        .stat-icon.energy {
+            color: #eab308;
+        }
+
+        .stat-icon.mood {
+            color: #22c55e;
+        }
+
+        .stat-bar {
+            width: 40px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s;
+        }
+
+        .stat-fill.heart {
+            background: linear-gradient(90deg, #ef4444, #f87171);
+        }
+
+        .stat-fill.energy {
+            background: linear-gradient(90deg, #eab308, #facc15);
+        }
+
+        .stat-fill.mood {
+            background: linear-gradient(90deg, #22c55e, #4ade80);
+        }
+
+        /* Pet Area */
+        .pet-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pet-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .pet-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .pet-wrapper:active {
+            transform: scale(0.97);
+        }
+
+        .pet-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255, 183, 178, 0.4), transparent 60%);
+            filter: blur(25px);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .pet-img {
+            position: relative;
+            z-index: 10;
+            max-height: 65%;
+            height: auto;
+            width: auto;
+            max-width: 90%;
+            border-radius: 0.75rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            transition: filter 0.3s;
+        }
+
+        .pet-wrapper.happy .pet-img {
+            filter: brightness(1.15) saturate(1.2);
+        }
+
+        /* Reaction */
+        .reaction {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.75rem;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .reaction.show {
+            animation: float-up 1.2s ease-out forwards;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-30px);
+            }
+        }
+
+        /* Name Tag */
+        .name-tag {
+            position: absolute;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 183, 178, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: #FFB7B2;
+            z-index: 20;
+        }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.15rem;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255, 183, 178, 0.1);
+            border: 1px solid rgba(255, 183, 178, 0.2);
+            border-radius: 0.4rem;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 183, 178, 0.25);
+            border-color: rgba(255, 183, 178, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .action-btn .material-icons {
+            font-size: 1rem;
+            color: #FFB7B2;
+        }
+
+        /* Particles */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle at 30% 30%, #FFB7B2, #C59D5F);
+            border-radius: 100% 0 100% 0;
+            opacity: 0;
+            animation: fall 7s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="bg-scene"></div>
+        <div class="particles" id="particles"></div>
+
+        <div class="stats-bar">
+            <div class="stat"><span class="material-icons stat-icon heart">favorite</span>
+                <div class="stat-bar">
+                    <div class="stat-fill heart" id="health" style="width:80%"></div>
+                </div>
+            </div>
+            <div class="stat"><span class="material-icons stat-icon energy">bolt</span>
+                <div class="stat-bar">
+                    <div class="stat-fill energy" id="energy" style="width:60%"></div>
+                </div>
+            </div>
+            <div class="stat"><span class="material-icons stat-icon mood">mood</span>
+                <div class="stat-bar">
+                    <div class="stat-fill mood" id="mood" style="width:90%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pet-area">
+            <div class="pet-wrapper" id="pet" onclick="petClick()">
+                <div class="pet-glow"></div>
+                <img src="assets/shinja-pet.jpg" alt="SHINJA Pet" class="pet-img" />
+                <div class="reaction" id="reaction">❤️</div>
+            </div>
+            <div class="name-tag">SHINJA</div>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn" onclick="doAction('feed')"><span
+                    class="material-icons">restaurant</span>Feed</button>
+            <button class="action-btn" onclick="doAction('play')"><span
+                    class="material-icons">sports_esports</span>Play</button>
+            <button class="action-btn" onclick="doAction('train')"><span
+                    class="material-icons">fitness_center</span>Train</button>
+            <button class="action-btn" onclick="doAction('rest')"><span
+                    class="material-icons">bedtime</span>Rest</button>
+        </div>
+    </div>
+
+    <script>
+        let stats = { health: 80, energy: 60, mood: 90 };
+
+        // Create petals
+        const particles = document.getElementById('particles');
+        for (let i = 0; i < 6; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDelay = Math.random() * 7 + 's';
+            petal.style.animationDuration = (5 + Math.random() * 4) + 's';
+            particles.appendChild(petal);
+        }
+
+        function petClick() {
+            showReaction(['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)]);
+            updateStat('mood', 5);
+            animatePet();
+        }
+
+        function doAction(action) {
+            const reactions = {
+                feed: { emoji: '🍖', stat: 'health', amount: 15 },
+                play: { emoji: '🎮', stat: 'mood', amount: 20 },
+                train: { emoji: '⚔️', stat: 'energy', amount: -10 },
+                rest: { emoji: '💤', stat: 'energy', amount: 25 }
+            };
+            const r = reactions[action];
+            showReaction(r.emoji);
+            updateStat(r.stat, r.amount);
+            animatePet();
+        }
+
+        function updateStat(stat, amount) {
+            stats[stat] = Math.max(0, Math.min(100, stats[stat] + amount));
+            document.getElementById(stat).style.width = stats[stat] + '%';
+        }
+
+        function showReaction(emoji) {
+            const reaction = document.getElementById('reaction');
+            reaction.textContent = emoji;
+            reaction.classList.remove('show');
+            void reaction.offsetWidth;
+            reaction.classList.add('show');
+        }
+
+        function animatePet() {
+            const pet = document.getElementById('pet');
+            pet.classList.add('happy');
+            setTimeout(() => pet.classList.remove('happy'), 500);
+        }
+
+        setInterval(() => {
+            updateStat('energy', -1);
+            updateStat('mood', -0.5);
+            if (stats.energy < 20) updateStat('health', -1);
+        }, 5000);
+    </script>
+</body>
+
+</html>
